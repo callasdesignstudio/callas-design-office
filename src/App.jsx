@@ -22,41 +22,25 @@ const DESK_SLOTS = [
   { gx: 2, gy: 5 }, { gx: 4, gy: 5 }, { gx: 6, gy: 5 }, { gx: 8, gy: 5 }
 ];
 
-const FLOOR_THEMES = {
-  grid_dark: { label: 'Kairosoft Warm', tileA: '#8b5a2b', tileB: '#7c4d23', wallL: '#e7d8c1', wallR: '#d6c3a5', bg: '#2b2118' },
-  cozy_wood: { label: 'Habbo Blue Carpet', tileA: '#3b6e9c', tileB: '#33618a', wallL: '#374151', wallR: '#1f2937', bg: '#111827' },
-  pastel_sims: { label: 'Pastel Studio', tileA: '#f5d0fe', tileB: '#f0abfc', wallL: '#e0e7ff', wallR: '#c7d2fe', bg: '#312e81' },
-  modern_marble: { label: 'Clean Cream', tileA: '#e5e7eb', tileB: '#d1d5db', wallL: '#f8fafc', wallR: '#e2e8f0', bg: '#1e293b' }
-};
-
 const DECOR_ITEMS = [
-  { type: 'plant', label: '🌿 Potted Plant', color: '#16a34a' },
-  { type: 'vending', label: '🥤 Vending Machine', color: '#dc2626' },
-  { type: 'sofa', label: '🛋️ Lounge Sofa', color: '#4f46e5' },
-  { type: 'bookshelf', label: '📚 Filing Shelf', color: '#92400e' },
-  { type: 'coffee', label: '☕ Espresso Bar', color: '#334155' },
-  { type: 'whiteboard', label: '📋 Idea Board', color: '#f8fafc' }
+  { type: 'planter', label: '🌿 Planter Divider', src: '/assets/planter_divider_shelf.png', width: 76 },
+  { type: 'printer', label: '🖨️ Office Printer', src: '/assets/multifunction_printer.png', width: 68 },
+  { type: 'standing_desk', label: '🖥️ Standing Desk', src: '/assets/standing_desk.png', width: 76 },
+  { type: 'paper_box', label: '📦 Copy Paper Stack', src: '/assets/copy_paper_box_stack.png', width: 58 },
+  { type: 'chair', label: '🪑 Office Chair', src: '/assets/ergonomic_office_chair.png', width: 54 },
+  { type: 'cubicle', label: '🏢 Extra Cubicle', src: '/assets/cubicle_workstation.png', width: 82 }
 ];
 
-const SKIN_TONES = ['#ffdbac', '#f1c27d', '#e0ac69', '#c68642', '#8d5524'];
-const HAIR_STYLES = [
-  { id: 'short', label: 'Short Neat' },
-  { id: 'long', label: 'Long Hair' },
-  { id: 'bun', label: 'Cute Bun' },
-  { id: 'hijab', label: 'Hijab' }
-];
-const ACCESSORIES = [
-  { id: 'none', label: 'None' },
-  { id: 'glasses', label: '👓 Glasses' },
-  { id: 'headphones', label: '🎧 Headphones' },
-  { id: 'cap', label: '🧢 Cap' }
+const CHARACTER_VARIANTS = [
+  { id: 'a', label: 'Clara Style A', preview: '/assets/Clara/a/gifs/waving_S.gif' },
+  { id: 'b', label: 'Clara Style B', preview: '/assets/Clara/b/gifs/waving_S.gif' },
+  { id: 'c', label: 'Clara Style C', preview: '/assets/Clara/c/gifs/waving_S.gif' }
 ];
 
-// Isometric projection helpers
 const GRID_W = 11;
 const GRID_H = 10;
-const TILE_W = 68;
-const TILE_H = 34;
+const TILE_W = 76;
+const TILE_H = 38;
 
 function isoToScreen(gx, gy, originX, originY) {
   return {
@@ -73,207 +57,29 @@ function screenToIso(sx, sy, originX, originY) {
   return { gx, gy };
 }
 
-function drawPixelBox(ctx, x, y, w, d, h, topCol, leftCol, rightCol) {
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = '#18181b';
-
-  // Top face
-  ctx.beginPath();
-  ctx.moveTo(x, y - h);
-  ctx.lineTo(x + w / 2, y - h + d / 2);
-  ctx.lineTo(x, y - h + d);
-  ctx.lineTo(x - w / 2, y - h + d / 2);
-  ctx.closePath();
-  ctx.fillStyle = topCol;
-  ctx.fill();
-  ctx.stroke();
-
-  // Left face
-  ctx.beginPath();
-  ctx.moveTo(x - w / 2, y - h + d / 2);
-  ctx.lineTo(x, y - h + d);
-  ctx.lineTo(x, y + d);
-  ctx.lineTo(x - w / 2, y + d / 2);
-  ctx.closePath();
-  ctx.fillStyle = leftCol;
-  ctx.fill();
-  ctx.stroke();
-
-  // Right face
-  ctx.beginPath();
-  ctx.moveTo(x + w / 2, y - h + d / 2);
-  ctx.lineTo(x, y - h + d);
-  ctx.lineTo(x, y + d);
-  ctx.lineTo(x + w / 2, y + d / 2);
-  ctx.closePath();
-  ctx.fillStyle = rightCol;
-  ctx.fill();
-  ctx.stroke();
-}
-
-function drawPixelDesk(ctx, sx, sy) {
-  // Chair behind desk
-  drawPixelBox(ctx, sx - 12, sy - 6, 20, 10, 18, '#64748b', '#475569', '#334155');
-  // Wooden Desk
-  drawPixelBox(ctx, sx, sy, 48, 24, 16, '#d6a26c', '#b5804b', '#8f5e32');
-  // Green Mousepad
-  ctx.fillStyle = '#22c55e';
-  ctx.fillRect(sx + 2, sy - 11, 10, 5);
-  // PC Monitor
-  drawPixelBox(ctx, sx - 4, sy - 14, 18, 9, 14, '#e2e8f0', '#94a3b8', '#38bdf8');
-}
-
-function drawPixelFurniture(ctx, item, sx, sy) {
-  const col = item.color || '#16a34a';
-  if (item.item_type === 'plant') {
-    drawPixelBox(ctx, sx, sy, 22, 11, 12, '#d97706', '#b45309', '#92400e');
-    drawPixelBox(ctx, sx, sy - 11, 28, 14, 16, col, '#15803d', '#166534');
-    drawPixelBox(ctx, sx, sy - 24, 20, 10, 12, '#4ade80', col, '#15803d');
-  } else if (item.item_type === 'vending') {
-    drawPixelBox(ctx, sx, sy, 34, 18, 46, '#ef4444', col, '#991b1b');
-    ctx.fillStyle = '#bae6fd';
-    ctx.fillRect(sx + 2, sy - 34, 12, 22);
-  } else if (item.item_type === 'sofa') {
-    drawPixelBox(ctx, sx, sy, 52, 24, 14, col, '#3730a3', '#312e81');
-    drawPixelBox(ctx, sx - 6, sy - 12, 46, 10, 14, col, '#3730a3', '#312e81');
-  } else if (item.item_type === 'bookshelf') {
-    drawPixelBox(ctx, sx, sy, 36, 16, 42, '#a16207', '#854d0e', '#713f12');
-    ctx.fillStyle = '#f43f5e';
-    ctx.fillRect(sx + 2, sy - 30, 12, 5);
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(sx + 2, sy - 18, 12, 5);
-  } else if (item.item_type === 'coffee') {
-    drawPixelBox(ctx, sx, sy, 42, 20, 20, '#92400e', '#78350f', '#451a03');
-    drawPixelBox(ctx, sx - 4, sy - 20, 18, 10, 14, '#475569', '#334155', '#1e293b');
-  } else if (item.item_type === 'whiteboard') {
-    drawPixelBox(ctx, sx, sy, 44, 12, 38, '#f8fafc', '#cbd5e1', '#94a3b8');
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillRect(sx - 8, sy - 28, 16, 3);
-    ctx.fillStyle = '#f43f5e';
-    ctx.fillRect(sx - 6, sy - 21, 12, 3);
-  }
-}
-
-function drawChibiStaff(ctx, person, sx, sy, bob) {
-  const y = sy + bob;
-  ctx.lineWidth = 1.8;
-  ctx.strokeStyle = '#18181b';
-
-  // Shadow
-  ctx.fillStyle = 'rgba(0,0,0,0.28)';
-  ctx.beginPath();
-  ctx.ellipse(sx, sy + 6, 13, 6, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Legs
-  ctx.fillStyle = '#1e293b';
-  ctx.fillRect(sx - 6, y - 6, 5, 9);
-  ctx.strokeRect(sx - 6, y - 6, 5, 9);
-  ctx.fillRect(sx + 1, y - 6, 5, 9);
-  ctx.strokeRect(sx + 1, y - 6, 5, 9);
-
-  // Chibi Body / Outfit
-  ctx.fillStyle = person.outfit_color || '#3b82f6';
-  ctx.beginPath();
-  ctx.roundRect(sx - 10, y - 22, 20, 17, 4);
-  ctx.fill();
-  ctx.stroke();
-
-  // Chibi Head
-  ctx.fillStyle = person.skin_tone || '#f1c27d';
-  ctx.beginPath();
-  ctx.roundRect(sx - 11, y - 42, 22, 21, 6);
-  ctx.fill();
-  ctx.stroke();
-
-  // Hair / Hijab
-  const hairCol = person.hair_color || '#1e293b';
-  const hStyle = person.hair_style || 'short';
-  ctx.fillStyle = hairCol;
-
-  if (hStyle === 'hijab') {
-    ctx.beginPath();
-    ctx.roundRect(sx - 13, y - 45, 26, 28, 9);
-    ctx.fill();
-    ctx.stroke();
-    // Face cutout
-    ctx.fillStyle = person.skin_tone || '#f1c27d';
-    ctx.beginPath();
-    ctx.roundRect(sx - 8, y - 39, 16, 16, 5);
-    ctx.fill();
-  } else {
-    // Top hair
-    ctx.beginPath();
-    ctx.roundRect(sx - 12, y - 45, 24, 10, 4);
-    ctx.fill();
-    ctx.stroke();
-    if (hStyle === 'long') {
-      ctx.fillRect(sx - 13, y - 38, 4, 16);
-      ctx.fillRect(sx + 9, y - 38, 4, 16);
-    } else if (hStyle === 'bun') {
-      ctx.beginPath();
-      ctx.arc(sx, y - 48, 6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-  }
-
-  // Pixel Eyes
-  ctx.fillStyle = '#18181b';
-  ctx.fillRect(sx - 5, y - 33, 2.5, 4);
-  ctx.fillRect(sx + 3, y - 33, 2.5, 4);
-
-  // Accessories
-  const acc = person.accessory || 'none';
-  if (acc === 'glasses') {
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(sx - 7, y - 35, 6, 5);
-    ctx.strokeRect(sx + 1, y - 35, 6, 5);
-  } else if (acc === 'headphones') {
-    ctx.fillStyle = '#f43f5e';
-    ctx.fillRect(sx - 14, y - 37, 3, 9);
-    ctx.fillRect(sx + 11, y - 37, 3, 9);
-  } else if (acc === 'cap') {
-    ctx.fillStyle = '#facc15';
-    ctx.fillRect(sx - 11, y - 44, 24, 4);
-    ctx.strokeRect(sx - 11, y - 44, 24, 4);
-  }
-
-  // Kairosoft-style Speech Bubble / Name Tag
-  const bubbleText = person.status === 'BUSY' ? 'Working! 🔥' : person.name;
-  ctx.font = 'bold 11px monospace';
-  const textW = ctx.measureText(bubbleText).width + 14;
-  const bx = sx - textW / 2;
-  const by = y - 68;
-
-  ctx.fillStyle = person.status === 'BUSY' ? '#fef08a' : '#ffffff';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(bx, by, textW, 18, 5);
-  ctx.fill();
-  ctx.stroke();
-
-  // Bubble pointer
-  ctx.beginPath();
-  ctx.moveTo(sx - 4, by + 18);
-  ctx.lineTo(sx, by + 23);
-  ctx.lineTo(sx + 4, by + 18);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = person.status === 'BUSY' ? '#b45309' : '#1d4ed8';
-  ctx.textAlign = 'center';
-  ctx.fillText(bubbleText, sx, by + 13);
+function drawAssetAtTile(ctx, img, sx, sy, targetW = 76, offsetY = 12) {
+  if (!img || !img.complete || img.naturalWidth === 0) return false;
+  const ratio = img.naturalHeight / img.naturalWidth;
+  const drawW = targetW;
+  const drawH = targetW * ratio;
+  ctx.drawImage(
+    img,
+    Math.round(sx - drawW / 2),
+    Math.round(sy - drawH + offsetY),
+    Math.round(drawW),
+    Math.round(drawH)
+  );
+  return true;
 }
 
 export default function App() {
   const canvasRef = useRef(null);
+  const assetsRef = useRef({});
+  const [stageSize, setStageSize] = useState({ w: window.innerWidth, h: window.innerHeight });
+
   const [staffList, setStaffList] = useState([]);
   const [messages, setMessages] = useState([]);
   const [officeItems, setOfficeItems] = useState([]);
-  const [floorTheme, setFloorTheme] = useState('grid_dark');
 
   const [activeTab, setActiveTab] = useState('office');
   const [inputText, setInputText] = useState('');
@@ -281,8 +87,7 @@ export default function App() {
 
   // Build Mode
   const [buildMode, setBuildMode] = useState(false);
-  const [selectedDecor, setSelectedDecor] = useState('plant');
-  const [decorColor, setDecorColor] = useState('#16a34a');
+  const [selectedDecor, setSelectedDecor] = useState('planter');
   const [hoverTile, setHoverTile] = useState(null);
 
   // Hire / Edit Modal
@@ -290,13 +95,39 @@ export default function App() {
   const [editingStaffId, setEditingStaffId] = useState(null);
   const [newName, setNewName] = useState('');
   const [newRole, setNewRole] = useState(ROLES[0].title);
-  const [newOutfit, setNewOutfit] = useState('#3b82f6');
-  const [newHair, setNewHair] = useState('#1e293b');
-  const [newSkin, setNewSkin] = useState('#f1c27d');
-  const [newHairStyle, setNewHairStyle] = useState('short');
-  const [newAccessory, setNewAccessory] = useState('none');
+  const [newVariant, setNewVariant] = useState('a');
 
-  // Load & Realtime Subscribe
+  // Track window resize for overlay GIF positioning
+  useEffect(() => {
+    const onResize = () => setStageSize({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // 1. Preload your exact uploaded PNG room assets from /public/assets/
+  useEffect(() => {
+    const files = {
+      floor: '/assets/floor_office_carpet_tile.png',
+      wall_win_l: '/assets/wall_office_window_left.png',
+      wall_win_r: '/assets/wall_office_window_right.png',
+      wall_plain_l: '/assets/wall_plain_left.png',
+      wall_plain_r: '/assets/wall_plain_right.png',
+      cubicle: '/assets/cubicle_workstation.png',
+      chair: '/assets/ergonomic_office_chair.png',
+      planter: '/assets/planter_divider_shelf.png',
+      printer: '/assets/multifunction_printer.png',
+      standing_desk: '/assets/standing_desk.png',
+      paper_box: '/assets/copy_paper_box_stack.png'
+    };
+
+    Object.entries(files).forEach(([key, path]) => {
+      const img = new Image();
+      img.src = path;
+      assetsRef.current[key] = img;
+    });
+  }, []);
+
+  // 2. Load & Realtime Subscribe to Supabase
   useEffect(() => {
     if (!supabase) return;
     const fetchAll = async () => {
@@ -306,13 +137,11 @@ export default function App() {
       if (m) setMessages(m);
       const { data: items } = await supabase.from('office_items').select('*').order('created_at', { ascending: true });
       if (items) setOfficeItems(items);
-      const { data: settings } = await supabase.from('office_settings').select('*').eq('id', 1).single();
-      if (settings?.floor_theme) setFloorTheme(settings.floor_theme);
     };
     fetchAll();
 
     const channel = supabase
-      .channel('pixel-office')
+      .channel('callas-clara-animated')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'staff' }, () => fetchAll())
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'tasks_chat' }, (payload) => {
         setMessages((prev) => (prev.some((x) => x.id === payload.new.id) ? prev : [...prev, payload.new]));
@@ -323,7 +152,7 @@ export default function App() {
     return () => { supabase.removeChannel(channel); };
   }, []);
 
-  // Render Isometric Pixel Art Loop
+  // 3. Render Isometric Office Floor, Walls, Desks & Furniture
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -333,78 +162,66 @@ export default function App() {
     const render = () => {
       canvas.width = canvas.parentElement.clientWidth;
       canvas.height = canvas.parentElement.clientHeight;
-      const theme = FLOOR_THEMES[floorTheme] || FLOOR_THEMES.grid_dark;
+      ctx.imageSmoothingEnabled = false;
 
-      ctx.fillStyle = theme.bg;
+      ctx.fillStyle = '#181c24';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const originX = canvas.width * 0.42;
-      const originY = canvas.height * 0.24;
+      const originX = canvas.width * 0.43;
+      const originY = canvas.height * 0.25;
 
-      // Draw Back Left & Back Right Isometric Walls
-      const topCorner = isoToScreen(0, 0, originX, originY);
-      const leftCorner = isoToScreen(0, GRID_H, originX, originY);
-      const rightCorner = isoToScreen(GRID_W, 0, originX, originY);
-      const wallH = 95;
-
-      // Left Wall
-      ctx.beginPath();
-      ctx.moveTo(topCorner.x, topCorner.y);
-      ctx.lineTo(leftCorner.x, leftCorner.y);
-      ctx.lineTo(leftCorner.x, leftCorner.y - wallH);
-      ctx.lineTo(topCorner.x, topCorner.y - wallH);
-      ctx.closePath();
-      ctx.fillStyle = theme.wallL;
-      ctx.fill();
-      ctx.strokeStyle = '#18181b';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Right Wall
-      ctx.beginPath();
-      ctx.moveTo(topCorner.x, topCorner.y);
-      ctx.lineTo(rightCorner.x, rightCorner.y);
-      ctx.lineTo(rightCorner.x, rightCorner.y - wallH);
-      ctx.lineTo(topCorner.x, topCorner.y - wallH);
-      ctx.closePath();
-      ctx.fillStyle = theme.wallR;
-      ctx.fill();
-      ctx.stroke();
-
-      // Wall Windows & AC Unit (Kairosoft detail!)
-      const winPos = isoToScreen(3, 0, originX, originY);
-      drawPixelBox(ctx, winPos.x, winPos.y - 36, 46, 6, 34, '#bae6fd', '#7dd3fc', '#38bdf8');
-      const acPos = isoToScreen(7, 0, originX, originY);
-      drawPixelBox(ctx, acPos.x, acPos.y - 56, 38, 12, 14, '#f8fafc', '#e2e8f0', '#cbd5e1');
-
-      // Draw Isometric Floor Tiles
+      // Floor Tiles
       for (let gx = 0; gx < GRID_W; gx++) {
         for (let gy = 0; gy < GRID_H; gy++) {
           const p = isoToScreen(gx, gy, originX, originY);
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(p.x + TILE_W / 2, p.y + TILE_H / 2);
-          ctx.lineTo(p.x, p.y + TILE_H);
-          ctx.lineTo(p.x - TILE_W / 2, p.y + TILE_H / 2);
-          ctx.closePath();
-
+          const tileImg = assetsRef.current.floor;
           const isHover = buildMode && hoverTile && hoverTile.gx === gx && hoverTile.gy === gy;
-          ctx.fillStyle = isHover ? '#facc15' : (gx + gy) % 2 === 0 ? theme.tileA : theme.tileB;
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(0,0,0,0.18)';
-          ctx.lineWidth = 1;
-          ctx.stroke();
+
+          if (tileImg && tileImg.complete && tileImg.naturalWidth > 0 && !isHover) {
+            const ratio = tileImg.naturalHeight / tileImg.naturalWidth;
+            const drawH = TILE_W * ratio;
+            ctx.drawImage(tileImg, Math.round(p.x - TILE_W / 2), Math.round(p.y + TILE_H - drawH), TILE_W, Math.round(drawH));
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + TILE_W / 2, p.y + TILE_H / 2);
+            ctx.lineTo(p.x, p.y + TILE_H);
+            ctx.lineTo(p.x - TILE_W / 2, p.y + TILE_H / 2);
+            ctx.closePath();
+            ctx.fillStyle = isHover ? '#facc15' : (gx + gy) % 2 === 0 ? '#475569' : '#334155';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+            ctx.stroke();
+          }
         }
       }
 
-      // Collect depth-sorted objects (Desks, Decor, Staff)
+      // Back Walls
+      for (let gx = 0; gx < GRID_W; gx++) {
+        const p = isoToScreen(gx, 0, originX, originY);
+        const wallImg = gx % 3 === 1 ? assetsRef.current.wall_win_r : assetsRef.current.wall_plain_r;
+        drawAssetAtTile(ctx, wallImg, p.x + TILE_W / 4, p.y + TILE_H / 4, TILE_W / 2 + 4, 2);
+      }
+      for (let gy = 0; gy < GRID_H; gy++) {
+        const p = isoToScreen(0, gy, originX, originY);
+        const wallImg = gy % 3 === 1 ? assetsRef.current.wall_win_l : assetsRef.current.wall_plain_l;
+        drawAssetAtTile(ctx, wallImg, p.x - TILE_W / 4, p.y + TILE_H / 4, TILE_W / 2 + 4, 2);
+      }
+
+      // Depth-sorted Desks & Decor
       const renderables = [];
 
-      DESK_SLOTS.forEach((slot, idx) => {
-        const pos = isoToScreen(slot.gx, slot.gy, originX, originY);
+      DESK_SLOTS.forEach((slot) => {
+        const deskPos = isoToScreen(slot.gx, slot.gy, originX, originY);
         renderables.push({
           depth: slot.gx + slot.gy,
-          draw: () => drawPixelDesk(ctx, pos.x, pos.y + TILE_H / 2)
+          draw: () => drawAssetAtTile(ctx, assetsRef.current.cubicle, deskPos.x, deskPos.y + TILE_H / 2, 86, 14)
+        });
+
+        const chairPos = isoToScreen(slot.gx, slot.gy + 0.65, originX, originY);
+        renderables.push({
+          depth: slot.gx + slot.gy + 0.15,
+          draw: () => drawAssetAtTile(ctx, assetsRef.current.chair, chairPos.x, chairPos.y + TILE_H / 2, 52, 10)
         });
       });
 
@@ -412,28 +229,11 @@ export default function App() {
         const gx = Math.max(0, Math.min(GRID_W - 1, Math.round(item.pos_x)));
         const gy = Math.max(0, Math.min(GRID_H - 1, Math.round(item.pos_z)));
         const pos = isoToScreen(gx, gy, originX, originY);
+        const meta = DECOR_ITEMS.find((d) => d.type === item.item_type) || DECOR_ITEMS[0];
+        const img = assetsRef.current[item.item_type] || assetsRef.current.planter;
         renderables.push({
           depth: gx + gy + 0.1,
-          draw: () => drawPixelFurniture(ctx, item, pos.x, pos.y + TILE_H / 2)
-        });
-      });
-
-      staffList.forEach((person, idx) => {
-        const slot = DESK_SLOTS[idx % DESK_SLOTS.length];
-        let gx = slot.gx;
-        let gy = slot.gy + 0.55;
-        if (person.location === 'meeting' || person.status === 'BUSY') {
-          gx = 2 + (idx % 4);
-          gy = 8;
-        } else if (person.location === 'pantry') {
-          gx = 8 + (idx % 2);
-          gy = 8;
-        }
-        const pos = isoToScreen(gx, gy, originX, originY);
-        const bob = Math.sin(Date.now() * 0.006 + idx) * (person.status === 'BUSY' ? 3 : 1.2);
-        renderables.push({
-          depth: gx + gy + 0.2,
-          draw: () => drawChibiStaff(ctx, person, pos.x, pos.y + TILE_H / 2, bob)
+          draw: () => drawAssetAtTile(ctx, img, pos.x, pos.y + TILE_H / 2, meta.width, 12)
         });
       });
 
@@ -443,13 +243,13 @@ export default function App() {
     };
     render();
     return () => cancelAnimationFrame(animId);
-  }, [staffList, officeItems, floorTheme, buildMode, hoverTile]);
+  }, [officeItems, buildMode, hoverTile]);
 
   const handleCanvasMove = (e) => {
     if (!buildMode || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
-    const originX = rect.width * 0.42;
-    const originY = rect.height * 0.24;
+    const originX = rect.width * 0.43;
+    const originY = rect.height * 0.25;
     const { gx, gy } = screenToIso(e.clientX - rect.left, e.clientY - rect.top, originX, originY);
     if (gx >= 0 && gx < GRID_W && gy >= 0 && gy < GRID_H) setHoverTile({ gx, gy });
     else setHoverTile(null);
@@ -462,7 +262,7 @@ export default function App() {
       setOfficeItems((prev) => prev.filter((i) => i.id !== existing.id));
       await supabase.from('office_items').delete().eq('id', existing.id);
     } else {
-      const newItem = { item_type: selectedDecor, pos_x: hoverTile.gx, pos_z: hoverTile.gy, rotation: 0, color: decorColor };
+      const newItem = { item_type: selectedDecor, pos_x: hoverTile.gx, pos_z: hoverTile.gy, rotation: 0, color: '#ffffff' };
       const { data } = await supabase.from('office_items').insert([newItem]).select().single();
       if (data) setOfficeItems((prev) => [...prev, data]);
     }
@@ -473,20 +273,12 @@ export default function App() {
       setEditingStaffId(staff.id);
       setNewName(staff.name);
       setNewRole(staff.role);
-      setNewOutfit(staff.outfit_color || '#3b82f6');
-      setNewHair(staff.hair_color || '#1e293b');
-      setNewSkin(staff.skin_tone || '#f1c27d');
-      setNewHairStyle(staff.hair_style || 'short');
-      setNewAccessory(staff.accessory || 'none');
+      setNewVariant(['a', 'b', 'c'].includes(staff.hair_style) ? staff.hair_style : 'a');
     } else {
       setEditingStaffId(null);
       setNewName('');
       setNewRole(ROLES[0].title);
-      setNewOutfit('#3b82f6');
-      setNewHair('#1e293b');
-      setNewSkin('#f1c27d');
-      setNewHairStyle('short');
-      setNewAccessory('none');
+      setNewVariant('a');
     }
     setShowHireModal(true);
   };
@@ -498,11 +290,7 @@ export default function App() {
       name: newName.trim(),
       role: roleObj.title,
       department: roleObj.dept,
-      outfit_color: newOutfit,
-      hair_color: newHair,
-      skin_tone: newSkin,
-      hair_style: newHairStyle,
-      accessory: newAccessory
+      hair_style: newVariant
     };
 
     if (editingStaffId) {
@@ -515,18 +303,10 @@ export default function App() {
     setShowHireModal(false);
   };
 
-  // Fixed Instant Delete Staff!
   const handleDeleteStaff = async (id) => {
     setStaffList((prev) => prev.filter((s) => s.id !== id));
     if (supabase) {
       await supabase.from('staff').delete().eq('id', id);
-    }
-  };
-
-  const handleChangeTheme = async (themeKey) => {
-    setFloorTheme(themeKey);
-    if (supabase) {
-      await supabase.from('office_settings').upsert({ id: 1, floor_theme: themeKey });
     }
   };
 
@@ -594,8 +374,11 @@ export default function App() {
     setIsSending(false);
   };
 
+  const originX = stageSize.w * 0.43;
+  const originY = stageSize.h * 0.25;
+
   return (
-    <div className="relative w-screen h-screen overflow-hidden bg-stone-950 text-white font-sans select-none">
+    <div className="relative w-screen h-screen overflow-hidden bg-slate-950 text-white font-sans select-none">
       <canvas
         ref={canvasRef}
         onMouseMove={handleCanvasMove}
@@ -603,8 +386,73 @@ export default function App() {
         className={`w-full h-full block ${buildMode ? 'cursor-pointer' : 'cursor-default'}`}
       />
 
+      {/* Animated Clara GIF Characters Layer */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        {staffList.map((person, idx) => {
+          const slot = DESK_SLOTS[idx % DESK_SLOTS.length];
+          let gx = slot.gx;
+          let gy = slot.gy + 0.65;
+          let actionGif = 'idle_S.gif';
+
+          if (person.status === 'BUSY') {
+            gx = 2 + (idx % 4);
+            gy = 8;
+            actionGif = 'walk_S.gif';
+          } else if (person.location === 'meeting') {
+            gx = 2 + (idx % 4);
+            gy = 8;
+            actionGif = 'waving_S.gif';
+          } else if (person.location === 'pantry') {
+            gx = 8 + (idx % 2);
+            gy = 8;
+            actionGif = 'drinking_S.gif';
+          }
+
+          const variant = ['a', 'b', 'c'].includes(person.hair_style) ? person.hair_style : 'a';
+          const gifSrc = `/assets/Clara/${variant}/gifs/${actionGif}`;
+          const pos = isoToScreen(gx, gy, originX, originY);
+
+          return (
+            <div
+              key={person.id}
+              style={{
+                left: `${pos.x}px`,
+                top: `${pos.y + TILE_H / 2}px`,
+                zIndex: Math.round((gx + gy) * 10)
+              }}
+              className="absolute -translate-x-1/2 -translate-y-[82%] flex flex-col items-center transition-all duration-700 ease-in-out"
+            >
+              {/* Kairosoft Speech Bubble / Nameplate */}
+              <div
+                className={`mb-1 px-2 py-0.5 rounded-md border-2 border-zinc-900 text-[11px] font-mono font-bold shadow whitespace-nowrap ${
+                  person.status === 'BUSY'
+                    ? 'bg-amber-200 text-amber-900'
+                    : person.location === 'pantry'
+                    ? 'bg-emerald-200 text-emerald-900'
+                    : 'bg-white text-blue-700'
+                }`}
+              >
+                {person.status === 'BUSY'
+                  ? 'Working! 🔥'
+                  : person.location === 'pantry'
+                  ? 'Coffee break ☕'
+                  : person.name}
+              </div>
+
+              {/* Animated Pixel Character GIF */}
+              <img
+                src={gifSrc}
+                alt={person.name}
+                style={{ imageRendering: 'pixelated' }}
+                className="w-16 h-16 object-contain drop-shadow-md"
+              />
+            </div>
+          );
+        })}
+      </div>
+
       {/* Top Left Agency & Decor Controls */}
-      <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur-md border-2 border-amber-400/50 rounded-2xl p-4 w-80 shadow-2xl">
+      <div className="absolute top-4 left-4 z-30 bg-slate-900/90 backdrop-blur-md border-2 border-amber-400/50 rounded-2xl p-4 w-80 shadow-2xl">
         <div className="flex items-center justify-between mb-3">
           <h1 className="text-base font-extrabold tracking-tight text-amber-300">✦ Callas Design Pixel</h1>
           <button
@@ -618,41 +466,22 @@ export default function App() {
         {buildMode ? (
           <div className="space-y-3 border-t border-slate-800 pt-3">
             <p className="text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/30 rounded-lg p-2">
-              Click any floor tile to place item, or click an occupied tile to remove it!
+              Click any carpet tile to place furniture, or click an existing item to remove it!
             </p>
             <div>
-              <label className="text-[11px] text-slate-400 block mb-1">Office Theme</label>
-              <div className="grid grid-cols-2 gap-1.5">
-                {Object.entries(FLOOR_THEMES).map(([key, t]) => (
-                  <button
-                    key={key}
-                    onClick={() => handleChangeTheme(key)}
-                    className={`py-1.5 px-2 rounded-lg text-xs font-medium border ${floorTheme === key ? 'bg-amber-500 text-slate-950 font-bold border-amber-300' : 'bg-slate-800 border-slate-700 text-slate-300'}`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="text-[11px] text-slate-400 block mb-1">Furniture & Decor</label>
-              <div className="grid grid-cols-2 gap-1.5">
+              <label className="text-[11px] text-slate-400 block mb-1">Office Furniture & Props</label>
+              <div className="space-y-1.5">
                 {DECOR_ITEMS.map((item) => (
                   <button
                     key={item.type}
-                    onClick={() => { setSelectedDecor(item.type); setDecorColor(item.color); }}
-                    className={`py-1.5 px-2 rounded-lg text-xs text-left border ${selectedDecor === item.type ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-800 border-slate-700 text-slate-300'}`}
+                    onClick={() => setSelectedDecor(item.type)}
+                    className={`w-full py-1.5 px-2.5 rounded-lg text-xs flex items-center gap-2.5 border ${selectedDecor === item.type ? 'bg-amber-500/25 border-amber-400 text-amber-200 font-bold' : 'bg-slate-800 border-slate-700 text-slate-300'}`}
                   >
-                    {item.label}
+                    <img src={item.src} alt="" style={{ imageRendering: 'pixelated' }} className="w-7 h-7 object-contain" />
+                    <span>{item.label}</span>
                   </button>
                 ))}
               </div>
-            </div>
-
-            <div>
-              <label className="text-[11px] text-slate-400 block mb-1">Item Color</label>
-              <input type="color" value={decorColor} onChange={(e) => setDecorColor(e.target.value)} className="w-full h-8 rounded bg-slate-800 cursor-pointer" />
             </div>
           </div>
         ) : (
@@ -666,43 +495,54 @@ export default function App() {
 
             <div className="grid grid-cols-2 gap-2 mb-3">
               <button onClick={() => moveAllTo('meeting')} className="bg-slate-800 hover:bg-slate-700 py-1.5 px-2 rounded-lg text-xs">
-                📢 Meeting
+                👋 Meeting (Wave)
               </button>
               <button onClick={() => moveAllTo('pantry')} className="bg-slate-800 hover:bg-slate-700 py-1.5 px-2 rounded-lg text-xs">
-                ☕ Pantry Break
+                ☕ Pantry (Drink)
               </button>
               <button onClick={() => moveAllTo('desk')} className="col-span-2 bg-slate-800 hover:bg-slate-700 py-1.5 px-2 rounded-lg text-xs">
-                💻 Back to Desks
+                💻 Back to Desks (Idle)
               </button>
             </div>
 
             <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-              {staffList.map((s) => (
-                <div key={s.id} className="flex items-center justify-between bg-slate-800/90 px-3 py-2 rounded-xl text-xs">
-                  <div>
-                    <div className="font-bold text-white">{s.name}</div>
-                    <div className="text-slate-400 text-[11px]">{s.role}</div>
+              {staffList.map((s) => {
+                const v = ['a', 'b', 'c'].includes(s.hair_style) ? s.hair_style : 'a';
+                return (
+                  <div key={s.id} className="flex items-center justify-between bg-slate-800/90 px-3 py-2 rounded-xl text-xs">
+                    <div className="flex items-center gap-2">
+                      <img
+                        src={`/assets/Clara/${v}/gifs/idle_S.gif`}
+                        alt=""
+                        style={{ imageRendering: 'pixelated' }}
+                        className="w-7 h-7 object-contain rounded bg-slate-700/60"
+                      />
+                      <div>
+                        <div className="font-bold text-white">{s.name}</div>
+                        <div className="text-slate-400 text-[11px]">{s.role}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'BUSY' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                        {s.status}
+                      </span>
+                      <button onClick={() => openHireModal(s)} title="Switch Style" className="text-amber-300 hover:text-amber-200 px-1">
+                        ✏️
+                      </button>
+                      <button onClick={() => handleDeleteStaff(s.id)} title="Remove Staff" className="text-slate-400 hover:text-rose-400 px-1 font-bold">
+                        ✕
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'BUSY' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
-                      {s.status}
-                    </span>
-                    <button onClick={() => openHireModal(s)} title="Customize Avatar" className="text-amber-300 hover:text-amber-200 px-1">
-                      ✏️
-                    </button>
-                    <button onClick={() => handleDeleteStaff(s.id)} title="Remove Staff" className="text-slate-400 hover:text-rose-400 px-1 font-bold">
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
       </div>
 
       {/* Right Side Command & WhatsApp Panel */}
-      <div className="absolute top-4 right-4 bottom-4 w-96 bg-slate-900/90 backdrop-blur-md border-2 border-slate-700/80 rounded-2xl flex flex-col shadow-2xl">
+      <div className="absolute top-4 right-4 bottom-4 z-30 w-96 bg-slate-900/90 backdrop-blur-md border-2 border-slate-700/80 rounded-2xl flex flex-col shadow-2xl">
         <div className="flex border-b border-slate-800 p-2 gap-2">
           <button
             onClick={() => setActiveTab('office')}
@@ -752,71 +592,42 @@ export default function App() {
         </div>
       </div>
 
-      {/* Chibi Avatar Creator / Editor Modal */}
+      {/* Clara Character Variant Picker Modal */}
       {showHireModal && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-slate-900 border-2 border-amber-400/50 rounded-2xl p-6 w-[420px] space-y-3.5 shadow-2xl">
+          <div className="bg-slate-900 border-2 border-amber-400/50 rounded-2xl p-6 w-[400px] space-y-4 shadow-2xl">
             <h2 className="text-lg font-extrabold text-amber-300">
-              {editingStaffId ? '✏️ Customize Chibi Staff' : '✨ Create Pixel Staff Avatar'}
+              {editingStaffId ? '✏️ Customize Staff Avatar' : '✨ Hire Animated Staff'}
             </h2>
 
             <div>
               <label className="text-xs text-slate-400 block mb-1">Staff Name</label>
-              <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. Lala, Aina, Danish..." className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
+              <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="e.g. Lala, Clara, Aina..." className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm" />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Role</label>
-                <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-xl px-2 py-2 text-xs">
-                  {ROLES.map((r) => (
-                    <option key={r.title} value={r.title}>{r.title}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Hairstyle / Hijab</label>
-                <select value={newHairStyle} onChange={(e) => setNewHairStyle(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-xl px-2 py-2 text-xs">
-                  {HAIR_STYLES.map((h) => (
-                    <option key={h.id} value={h.id}>{h.label}</option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label className="text-xs text-slate-400 block mb-1">Role</label>
+              <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+                {ROLES.map((r) => (
+                  <option key={r.title} value={r.title}>{r.title}</option>
+                ))}
+              </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Skin Tone</label>
-                <div className="flex gap-1.5 pt-1">
-                  {SKIN_TONES.map((tone) => (
-                    <button
-                      key={tone}
-                      type="button"
-                      onClick={() => setNewSkin(tone)}
-                      style={{ backgroundColor: tone }}
-                      className={`w-6 h-6 rounded-full border-2 ${newSkin === tone ? 'border-amber-400 scale-110' : 'border-slate-700'}`}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Accessory</label>
-                <select value={newAccessory} onChange={(e) => setNewAccessory(e.target.value)} className="w-full bg-slate-800 border border-slate-700 rounded-xl px-2 py-2 text-xs">
-                  {ACCESSORIES.map((a) => (
-                    <option key={a.id} value={a.id}>{a.label}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Outfit Color</label>
-                <input type="color" value={newOutfit} onChange={(e) => setNewOutfit(e.target.value)} className="w-full h-9 rounded-lg bg-slate-800 cursor-pointer" />
-              </div>
-              <div>
-                <label className="text-xs text-slate-400 block mb-1">Hair / Hijab Color</label>
-                <input type="color" value={newHair} onChange={(e) => setNewHair(e.target.value)} className="w-full h-9 rounded-lg bg-slate-800 cursor-pointer" />
+            <div>
+              <label className="text-xs text-slate-400 block mb-1.5">Choose Character Outfit / Style</label>
+              <div className="grid grid-cols-3 gap-2.5">
+                {CHARACTER_VARIANTS.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setNewVariant(v.id)}
+                    className={`p-2.5 rounded-xl border-2 flex flex-col items-center gap-1 transition ${newVariant === v.id ? 'bg-amber-500/20 border-amber-400' : 'bg-slate-800 border-slate-700'}`}
+                  >
+                    <img src={v.preview} alt={v.label} style={{ imageRendering: 'pixelated' }} className="w-14 h-14 object-contain" />
+                    <span className="text-[11px] font-bold">{v.label}</span>
+                  </button>
+                ))}
               </div>
             </div>
 
