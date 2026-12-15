@@ -1,0 +1,66 @@
+{
+ "name": "Clara",
+ "role": "Accountant",
+ "palette": "c",
+ "body": "F",
+ "head": "round",
+ "expression": "confident",
+ "parts": {
+  "accessory": [
+   "Acc_Glasses"
+  ],
+  "hair": "Hair_Bob",
+  "top": "Top_Blouse",
+  "bottom": "Bottom_DressPants",
+  "shoes": "Shoes_Flats",
+  "eyes": "Eyes_Sleepy",
+  "brows": "Brows_Confident",
+  "mouth": "Mouth_Smirk",
+  "body": "Body",
+  "head": "Head"
+ },
+ "frame": {
+  "w": 84,
+  "h": 124
+ },
+ "scales": [
+  1,
+  2
+ ],
+ "rows": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "drinking": {
+   "frames": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "waving": {
+   "frames": 6,
+   "fps": 10,
+   "loop": true
+  }
+ },
+ "default_clips": {
+  "idle": "idle",
+  "walk": "walk"
+ }
+}

@@ -1,0 +1,1121 @@
+{
+ "frames": [
+  {
+   "filename": "waving_S_0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_S_1",
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_S_2",
+   "frame": {
+    "x": 168,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_S_3",
+   "frame": {
+    "x": 252,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_S_4",
+   "frame": {
+    "x": 336,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_S_5",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_0",
+   "frame": {
+    "x": 0,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_1",
+   "frame": {
+    "x": 84,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_2",
+   "frame": {
+    "x": 168,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_3",
+   "frame": {
+    "x": 252,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_4",
+   "frame": {
+    "x": 336,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SW_5",
+   "frame": {
+    "x": 420,
+    "y": 124,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_0",
+   "frame": {
+    "x": 0,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_1",
+   "frame": {
+    "x": 84,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_2",
+   "frame": {
+    "x": 168,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_3",
+   "frame": {
+    "x": 252,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_4",
+   "frame": {
+    "x": 336,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_W_5",
+   "frame": {
+    "x": 420,
+    "y": 248,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_0",
+   "frame": {
+    "x": 0,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_1",
+   "frame": {
+    "x": 84,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_2",
+   "frame": {
+    "x": 168,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_3",
+   "frame": {
+    "x": 252,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_4",
+   "frame": {
+    "x": 336,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NW_5",
+   "frame": {
+    "x": 420,
+    "y": 372,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_0",
+   "frame": {
+    "x": 0,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_1",
+   "frame": {
+    "x": 84,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_2",
+   "frame": {
+    "x": 168,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_3",
+   "frame": {
+    "x": 252,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_4",
+   "frame": {
+    "x": 336,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_N_5",
+   "frame": {
+    "x": 420,
+    "y": 496,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_0",
+   "frame": {
+    "x": 0,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_1",
+   "frame": {
+    "x": 84,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_2",
+   "frame": {
+    "x": 168,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_3",
+   "frame": {
+    "x": 252,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_4",
+   "frame": {
+    "x": 336,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_NE_5",
+   "frame": {
+    "x": 420,
+    "y": 620,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_0",
+   "frame": {
+    "x": 0,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_1",
+   "frame": {
+    "x": 84,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_2",
+   "frame": {
+    "x": 168,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_3",
+   "frame": {
+    "x": 252,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_4",
+   "frame": {
+    "x": 336,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_E_5",
+   "frame": {
+    "x": 420,
+    "y": 744,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_0",
+   "frame": {
+    "x": 0,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_1",
+   "frame": {
+    "x": 84,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_2",
+   "frame": {
+    "x": 168,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_3",
+   "frame": {
+    "x": 252,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_4",
+   "frame": {
+    "x": 336,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  },
+  {
+   "filename": "waving_SE_5",
+   "frame": {
+    "x": 420,
+    "y": 868,
+    "w": 84,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 84,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 84,
+    "h": 124
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3",
+  "image": "waving.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 504,
+   "h": 992
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "S",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   },
+   {
+    "name": "SW",
+    "from": 6,
+    "to": 11,
+    "direction": "forward"
+   },
+   {
+    "name": "W",
+    "from": 12,
+    "to": 17,
+    "direction": "forward"
+   },
+   {
+    "name": "NW",
+    "from": 18,
+    "to": 23,
+    "direction": "forward"
+   },
+   {
+    "name": "N",
+    "from": 24,
+    "to": 29,
+    "direction": "forward"
+   },
+   {
+    "name": "NE",
+    "from": 30,
+    "to": 35,
+    "direction": "forward"
+   },
+   {
+    "name": "E",
+    "from": 36,
+    "to": 41,
+    "direction": "forward"
+   },
+   {
+    "name": "SE",
+    "from": 42,
+    "to": 47,
+    "direction": "forward"
+   }
+  ]
+ }
+}
